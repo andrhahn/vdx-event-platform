@@ -1,0 +1,27 @@
+{
+  "name": "@vdx/shared",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./types/*": {
+      "import": "./dist/types/*.js",
+      "types": "./dist/types/*.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "../../node_modules/.bin/tsc",
+    "typecheck": "../../node_modules/.bin/tsc --noEmit",
+    "dev": "../../node_modules/.bin/tsc --watch",
+    "lint": "../../node_modules/.bin/eslint src"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

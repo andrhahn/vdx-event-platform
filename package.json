@@ -1,0 +1,40 @@
+{
+  "name": "vdx-event-platform",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "e2e"
+  ],
+  "scripts": {
+    "build:shared": "yarn workspace @vdx/shared build",
+    "dev": "yarn build:shared && concurrently -n shared,backend,frontend -c yellow,blue,green \"yarn workspace @vdx/shared dev\" \"yarn workspace @vdx/backend dev\" \"yarn workspace @vdx/frontend dev\"",
+    "dev:backend": "yarn workspace @vdx/backend dev",
+    "dev:frontend": "yarn workspace @vdx/frontend dev",
+    "build": "yarn workspaces run build",
+    "start": "concurrently -n backend,frontend -c blue,green \"yarn workspace @vdx/backend start\" \"yarn workspace @vdx/frontend preview\"",
+    "start:backend": "yarn workspace @vdx/backend start",
+    "start:frontend": "yarn workspace @vdx/frontend preview",
+    "test": "yarn workspace @vdx/backend test && yarn workspace @vdx/frontend test",
+    "test:backend": "yarn workspace @vdx/backend test",
+    "test:frontend": "yarn workspace @vdx/frontend test",
+    "test:e2e": "yarn workspace @vdx/e2e test",
+    "typecheck": "yarn workspaces run typecheck",
+    "lint": "yarn workspaces run lint",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\" \"e2e/**/*.ts\"",
+    "format:check": "prettier --check \"packages/*/src/**/*.{ts,tsx}\" \"e2e/**/*.ts\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "eslint": "^10.0.3",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "prettier": "^3.8.1",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.56.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
